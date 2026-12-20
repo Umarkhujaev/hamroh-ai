@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMROH kolleksiyasi — 3D studiya</title>
+<meta name="claude:search" content="HAMROH aqlli braslet kolleksiyasi 3D studiyasi: 8 model (Titan, Meros, Manjet, Dala, Sadaf, Nafis, Feruza, Nur). Aylantirib ko'rish, qismlarga ajratish, rang almashtirish, ekranni yoqish; funksiyalar, himoya (suv, chang, zarba, sovuq), materiallar, taxminiy narx va kimlar uchunligi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./js/three.module.min.js" } }</script>
+<style>
+:root { --navy: #060c20; --ink: #eef2ff; --mute: #97a6cc; --line: rgba(160,190,255,.14); --acc: #7fd8ff; --display: "Montserrat", system-ui, sans-serif; --body: "Manrope", system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--navy); color: var(--ink); font: 500 15px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.01em; line-height: 1.05; }
+.wrap { width: min(1360px, 94vw); margin: 0 auto; }
+.kicker { font: 800 11.5px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 0 14px; flex-wrap: wrap; }
+header h1 { font-size: clamp(24px, 2.6vw, 34px); }
+header h1 span { background: linear-gradient(90deg, #7fd8ff, #f1cfa8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tabsrow { display: flex; gap: 22px; flex-wrap: wrap; }
+.tabgroup { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tabgroup > .kicker { margin-right: 4px; }
+.tab { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-weight: 800; font-size: 14px; transition: border-color .2s, background .2s, transform .2s; }
+.tab img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+.tab:hover { transform: translateY(-2px); }
+.tab.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: 18px; margin-top: 6px; }
+#stage { position: relative; height: min(76vh, 760px); min-height: 460px; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 38%, #1a2c5c 0%, #0b1533 45%, #050a1c 100%); }
+#stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--acc) 18%, transparent), transparent 55%); }
+#gl { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#gl:active { cursor: grabbing; }
+#labels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.lbl3d { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; opacity: 0; transition: opacity .35s; white-space: nowrap; }
+.lbl3d.on { opacity: 1; }
+.lbl3d i { width: 9px; height: 9px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 30%, transparent), 0 0 14px var(--acc); flex: none; margin-left: -4.5px; }
+.lbl3d span { font: 700 12.5px var(--body); padding: 6px 10px; border-radius: 10px; background: rgba(6,12,32,.72); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); backdrop-filter: blur(8px); }
+.lbl3d.left { flex-direction: row-reverse; }
+.lbl3d.left i { margin-left: 0; margin-right: -4.5px; }
+.toolbar { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+.tg { display: flex; gap: 6px; flex-wrap: wrap; }
+.tb { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 13px; background: rgba(8,16,42,.72); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(10px); font: 800 13px var(--body); transition: background .2s, border-color .2s; }
+.tb:hover { border-color: rgba(255,255,255,.35); }
+.tb.on { background: color-mix(in srgb, var(--acc) 30%, rgba(8,16,42,.8)); border-color: var(--acc); }
+.tb svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hint { position: absolute; top: 16px; left: 16px; z-index: 3; font: 700 12px var(--body); color: var(--mute); padding: 7px 11px; border-radius: 10px; background: rgba(6,12,32,.5); border: 1px solid var(--line); }
+.side { border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(20,34,78,.6), rgba(10,20,50,.6)); padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+.titlebar { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.titlebar h2 { font-size: 44px; }
+.titlebar .tag { color: var(--acc); font-weight: 800; }
+.price { text-align: right; }
+.price b { display: block; font: 800 24px var(--display); }
+.price small { color: var(--mute); font-size: 11.5px; font-weight: 700; }
+.colors { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sw { width: 40px; height: 40px; border-radius: 50%; position: relative; background: var(--c1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); transition: transform .2s; }
+.sw::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%; background: var(--c2); border: 2px solid #0e1a3c; }
+.sw:hover { transform: scale(1.08); }
+.sw.on { box-shadow: 0 0 0 2px var(--navy), 0 0 0 4px var(--acc); }
+#swName { font-weight: 800; margin-left: 4px; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quick div { padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.quick small { display: block; color: var(--mute); font-size: 11.5px; font-weight: 700; }
+.quick b { font: 800 15px var(--display); }
+.ptabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.ptabs button { flex: 1; padding: 9px 6px; border-radius: 10px; font: 800 12.5px var(--body); color: var(--mute); }
+.ptabs button.on { background: color-mix(in srgb, var(--acc) 26%, transparent); color: #fff; }
+.pane { display: none; }
+.pane.on { display: block; animation: fade .35s; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+.pane ul { list-style: none; display: grid; gap: 9px; }
+.pane li { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font-size: 14px; }
+.pane li b { font-weight: 800; }
+.pane li span { color: var(--mute); }
+.pane p { color: var(--mute); }
+.pane h4 { font: 800 13px var(--display); letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 6px; color: var(--acc); }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.photos img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); }
+section.cmp { margin: 40px 0 24px; }
+section.cmp h3 { font-size: 28px; margin: 6px 0 16px; }
+.tblwrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+thead th { color: var(--mute); font: 800 11.5px var(--body); letter-spacing: .1em; text-transform: uppercase; }
+tbody tr { cursor: pointer; transition: background .2s; }
+tbody tr:hover { background: rgba(255,255,255,.04); }
+tbody th { font: 800 15px var(--display); }
+.scard { position: absolute; top: 16px; right: 16px; z-index: 3; width: min(310px, 42%); padding: 16px 16px 14px; border-radius: 20px; background: rgba(8,16,42,.74); border: 1px solid color-mix(in srgb, var(--acc) 35%, rgba(255,255,255,.1)); backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0,0,0,.35); transition: opacity .4s, transform .4s; }
+.scard.hide { opacity: 0; transform: translateX(20px); pointer-events: none; }
+.scard.in { animation: cardIn .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+.sc-top { display: flex; justify-content: space-between; align-items: center; }
+.sc-prog { display: flex; gap: 5px; }
+.sc-prog i { width: 22px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.16); cursor: pointer; transition: background .3s, width .3s; }
+.sc-prog i.on { background: var(--acc); width: 34px; }
+.scard h4 { font: 800 22px var(--display); margin: 8px 0 10px; color: #fff; }
+.scard img[hidden] { display: none; }
+.scard img { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+.scard ul { list-style: none; display: grid; gap: 8px; }
+.scard li { display: grid; gap: 1px; font-size: 12.5px; line-height: 1.4; padding-left: 12px; position: relative; animation: rowIn .45s both; }
+.scard li::before { content: ""; position: absolute; left: 0; top: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--acc); }
+.scard li b { font-weight: 800; color: #fff; }
+.scard li span { color: var(--mute); }
+@keyframes rowIn { from { opacity: 0; transform: translateX(10px); } }
+.hs { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0; opacity: 0; transition: opacity .45s; white-space: nowrap; pointer-events: none; }
+.hs.on { opacity: 1; }
+.hs.on.off { opacity: 0; transition-delay: 0s !important; }
+.hs i { width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 3px solid var(--acc); flex: none; margin-left: -5.5px; animation: hsPulse 1.8s infinite; }
+.hs::after { content: ""; order: 1; width: 26px; height: 1.5px; background: linear-gradient(90deg, var(--acc), transparent); }
+.hs span { order: 2; font: 800 12px var(--body); padding: 6px 10px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 22%, rgba(6,12,32,.8)); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); backdrop-filter: blur(8px); }
+.hs.left { flex-direction: row-reverse; }
+.hs.left i { margin-left: 0; margin-right: -5.5px; }
+.hs.left::after { background: linear-gradient(270deg, var(--acc), transparent); }
+@keyframes hsPulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 60%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+@media (max-width: 1100px) { .scard { width: 290px; } }
+@media (max-width: 640px) { .scard { top: auto; bottom: 108px; left: 12px; right: 12px; width: auto; padding: 12px 14px; } .scard h4 { font-size: 17px; margin: 4px 0 6px; } .scard li span { display: none; } .scard ul { grid-template-columns: 1fr 1fr; gap: 4px 10px; } .scard img { display: none; } .hs span { font-size: 10.5px; padding: 4px 8px; } .hint { display: none; } }
+footer { color: #6f7fa8; font-size: 12.5px; padding: 10px 0 60px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } #stage { height: 62vh; } .photos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .tab { padding: 4px 9px 4px 4px; } .tab img { width: 26px; height: 26px; border-radius: 8px; } .tabsrow { flex-direction: column; gap: 8px; } .titlebar { flex-wrap: wrap; } .price { text-align: left; } .side { padding: 20px; } td:nth-child(5), th:nth-child(5) { display: none; } .pane li { grid-template-columns: 1fr; gap: 2px; } .titlebar h2 { font-size: 34px; } .tb span.t { display: none; } .tabsrow { gap: 10px; } .tab span { font-size: 12.5px; } table { font-size: 12.5px; } td:nth-child(6), th:nth-child(6) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="kicker">Kolleksiya · 3D studiya</span><h1>HAMROH — <span>8 model</span></h1></div>
+    <div class="tabsrow">
+      <div class="tabgroup"><span class="kicker">Erkak</span><div class="tabgroup" id="tabsM"></div></div>
+      <div class="tabgroup"><span class="kicker">Ayol</span><div class="tabgroup" id="tabsF"></div></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div id="stage">
+      <canvas id="gl" aria-label="Soatning 3D modeli: sichqoncha yoki barmoq bilan aylantiring, g'ildirak bilan yaqinlashtiring"></canvas>
+      <div id="labels"></div>
+      <span class="hint">Aylantiring: har tomonda yangi ma'lumot</span>
+      <div id="scard" class="scard in"><div class="sc-top"><span class="kicker" id="scN">01 / 04</span><div class="sc-prog"><i title="Funksiyalar"></i><i title="Himoya"></i><i title="Materiallar"></i><i title="Kimlar uchun"></i></div></div><h4 id="scTitle">Funksiyalar</h4><img id="scPh" alt="" hidden><ul id="scList"></ul></div>
+      <div class="toolbar">
+        <div class="tg">
+          <button class="tb on" id="btnRot" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="t">Aylantirish</span></button>
+          <button class="tb" id="btnExp" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 8h14M5 16h14M8 12h8"/></svg> Qismlarga ajratish</button>
+          <button class="tb" id="btnGlow" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span class="t">Ekranni yoqish</span></button>
+        </div>
+        <div class="tg">
+          <button class="tb" data-view="uch" type="button">3/4</button>
+          <button class="tb" data-view="old" type="button">Ustdan</button>
+          <button class="tb" data-view="yon" type="button">Yondan</button>
+          <button class="tb" data-view="orqa" type="button">Orqa</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="titlebar">
+        <div><span class="kicker" id="mGender"></span><h2 id="mName"></h2><span class="tag" id="mTag"></span></div>
+        <div class="price"><small>Taxminiy narx</small><b id="mPrice"></b><small>1 yil monitoring bilan</small></div>
+      </div>
+      <div><span class="kicker">Rang · bosing, soat rangi o'zgaradi</span><div class="colors" style="margin-top:10px"><div class="colors" id="swatches"></div><span id="swName"></span></div></div>
+      <div class="quick" id="quick"></div>
+      <div class="ptabs" role="tablist">
+        <button class="on" type="button" data-p="fn">Funksiyalar</button><button type="button" data-p="protect">Himoya</button><button type="button" data-p="mat">Materiallar</button><button type="button" data-p="who">Kimlar uchun</button>
+      </div>
+      <div class="pane on" id="pane-fn"><ul id="p-fn"></ul></div>
+      <div class="pane" id="pane-protect"><ul id="p-protect"></ul></div>
+      <div class="pane" id="pane-mat"><ul id="p-mat"></ul><h4>Teri uchun</h4><p id="p-skin"></p></div>
+      <div class="pane" id="pane-who"><p id="p-who"></p></div>
+      <div class="photos"><img id="ph1" alt=""><img id="ph2" alt=""></div>
+    </aside>
+  </div>
+
+  <section class="cmp">
+    <span class="kicker">Solishtirish</span><h3>Qaysi biri kimga?</h3>
+    <div class="tblwrap"><table><thead><tr><th>Model</th><th>Narx</th><th>Batareya</th><th>Og'irlik</th><th>Aloqa</th><th>Kimlar uchun</th></tr></thead><tbody id="cmp"></tbody></table></div>
+  </section>
+  <footer>Narx va ko'rsatkichlar loyiha maqsadi (prototip bosqichi), 1 yillik monitoring xizmati bilan taxminiy chakana narx; tonometr va uy stansiyasi alohida. 3D modellar konseptual; suratlar AI yordamida yaratilgan vizualizatsiya.</footer>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

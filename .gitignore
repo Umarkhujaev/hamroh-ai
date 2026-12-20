@@ -1,0 +1,6 @@
+*.keystore
+*.jks
+android/bin/
+android/obj/
+android/gen/
+.DS_Store
