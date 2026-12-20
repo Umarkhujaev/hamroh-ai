@@ -5,9 +5,18 @@ Braslet ahvolni kuzatadi, sun’iy intellekt o‘zbekcha so‘raydi va kerakli o
 
 «Jamoat xavfsizligi – 2026» xakatoni loyihasi.
 
-- **Sayt (jonli demo):** https://markazcrm.uz/hamrohai/
-- **Mobil ilova (brauzerda):** https://markazcrm.uz/hamrohai/app/
-- **Android ilova:** [release/HAMROH-AI.apk](release/HAMROH-AI.apk) (v1.1, 4,5 MB)
+## Havolalar
+
+| Mahsulot | Manzil |
+|---|---|
+| Sayt (jonli demo) | https://umarkhujaev.github.io/hamroh-ai/ |
+| Ilova prototipi (brauzerda) | https://umarkhujaev.github.io/hamroh-ai/app/ |
+| Android ilova (APK v1.1, 4,5 MB) | https://umarkhujaev.github.io/hamroh-ai/HAMROH-AI.apk |
+| 3D studiya (8 soat modeli) | https://umarkhujaev.github.io/hamroh-ai/studio/ |
+| Loyiha kodi | https://github.com/Umarkhujaev/hamroh-ai |
+| Zaxira nusxa | https://markazcrm.uz/hamrohai/ |
+
+Sayt `gh-pages` shoxobchasidan GitHub Pages orqali ochiq joylangan.
 
 ![Sayt](docs/screenshots/site_hero.jpg)
 
