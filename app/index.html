@@ -182,10 +182,10 @@
         </div>
         <div class="auth-body stagger">
           <div class="code" id="codeBoxes">
-            <input id="c1" inputmode="numeric" maxlength="1" aria-label="1-raqam" autocomplete="off"><input id="c2" inputmode="numeric" maxlength="1" aria-label="2-raqam" autocomplete="off"><input id="c3" inputmode="numeric" maxlength="1" aria-label="3-raqam" autocomplete="off"><input id="c4" inputmode="numeric" maxlength="1" aria-label="4-raqam" autocomplete="off">
+            <input id="codeInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" aria-label="SMS kod, 4 raqam"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="cd"></span>
           </div>
           <button class="btn" type="button" id="codeNext" disabled>Tasdiqlash</button>
-          <p class="hint">Demo rejim: istalgan 4 ta raqam to'g'ri hisoblanadi.</p>
+          <p class="hint">Demo rejim: istalgan 4 ta raqam to'g'ri hisoblanadi. <button type="button" class="linkbtn" id="codeDemo">Kodni avtomatik kiritish</button></p>
         </div>
       </section>
 

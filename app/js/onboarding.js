@@ -284,14 +284,22 @@
     $("phoneInput").addEventListener("input", function () { this.value = fmtPhone(this.value); $("phoneNext").disabled = this.value.replace(/\D/g, "").length !== 9; });
     $("phoneNext").onclick = function () { $("codeSentTo").textContent = "+998 " + $("phoneInput").value + " raqamiga kod yuborildi."; H.go("code"); };
 
-    var boxes = [$("c1"), $("c2"), $("c3"), $("c4")];
-    function codeReady() { $("codeNext").disabled = boxes.some(function (b) { return !/^\d$/.test(b.value); }); }
-    boxes.forEach(function (b, i) {
-      b.addEventListener("input", function () { b.value = b.value.replace(/\D/g, "").slice(-1); if (b.value && boxes[i + 1]) boxes[i + 1].focus(); codeReady(); });
-      b.addEventListener("keydown", function (e) { if (e.key === "Backspace" && !b.value && boxes[i - 1]) boxes[i - 1].focus(); });
-    });
-    H.onShow.code = function () { boxes.forEach(function (b) { b.value = ""; }); codeReady(); };
-    $("codeNext").onclick = function () { H.go(H.role === "hamshira" || H.role === "inspektor" ? "org" : "pick"); };
+    /* SMS kod: bitta haqiqiy maydon (har qanday klaviatura, nusxa qo'yish va SMS avto-to'ldirish bilan ishlaydi), 4 katak faqat ko'rinish */
+    var codeIn = $("codeInput"), cells = [].slice.call(document.querySelectorAll("#codeBoxes .cd")), codeTimer = 0;
+    function codeGo() { clearTimeout(codeTimer); H.go(H.role === "hamshira" || H.role === "inspektor" ? "org" : "pick"); }
+    function codeRender() {
+      var v = (codeIn.value || "").replace(/[^0-9\u0660-\u0669\u06F0-\u06F9]/g, "").replace(/[\u0660-\u0669]/g, function (d) { return d.charCodeAt(0) - 0x0660; }).replace(/[\u06F0-\u06F9]/g, function (d) { return d.charCodeAt(0) - 0x06F0; }).slice(0, 4);
+      if (codeIn.value !== v) codeIn.value = v;
+      var focused = document.activeElement === codeIn;
+      cells.forEach(function (c, i) { c.textContent = v[i] || ""; c.classList.toggle("f", !!v[i]); c.classList.toggle("on", focused && i === Math.min(v.length, 3)); });
+      var ok = v.length === 4; $("codeNext").disabled = !ok;
+      clearTimeout(codeTimer); if (ok) codeTimer = setTimeout(function () { if (H.current === "code") codeGo(); }, 450);
+    }
+    ["input", "keyup", "change", "paste", "focus", "blur"].forEach(function (ev) { codeIn.addEventListener(ev, function () { setTimeout(codeRender, 0); }); });
+    $("codeBoxes").addEventListener("click", function () { codeIn.focus(); });
+    $("codeDemo").onclick = function () { codeIn.value = String(1000 + Math.floor(Math.random() * 9000)); codeRender(); };
+    H.onShow.code = function () { codeIn.value = ""; codeRender(); setTimeout(function () { try { codeIn.focus(); } catch (e) {} }, 350); };
+    $("codeNext").onclick = codeGo;
 
     H.onShow.org = showOrg;
     $("orgNext").onclick = function () { H.toast("Tasdiqlandi: " + $("orgSel").value); H.go("done"); };
