@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAMROH AI — yolg'iz keksalar uchun aqlli braslet va yordam zanjiri</title>
+<meta name="claude:search" content="HAMROH AI startap sayti: yolg'iz keksalar uchun aqlli braslet va AI yordam zanjiri (farzand, qo'shni, patronaj hamshira, 103, profilaktika inspektori, mahalla). 8 modelli kolleksiyaning 3D studiyasi, ilova ekranlari, jonli demo, prediktiv tahlil, eslatmalar yordamchisi, axborot xavfsizligi, narx va moliya kalkulyatori, yo'l xaritasi. «Jamoat xavfsizligi – 2026» xakatoni MVP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{ "imports": { "three": "./js/studio/three.module.min.js" } }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l2.8 8.3M16 7.5l-2.8 8.3M8.5 6h7"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+</svg>
+
+<div class="bg-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HAMROH AI">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe6ff"/><stop offset="1" stop-color="#3b6dff"/></linearGradient></defs><circle cx="20" cy="20" r="17" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M8 21h6l3-7 5 14 3-7h7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>HAMROH <b>AI</b></span>
+    </a>
+    <nav aria-label="Bo'limlar">
+      <a href="#yechim">Yechim</a>
+      <a href="#kolleksiya">Kolleksiya 3D</a>
+      <a href="#ilova">Ilova</a>
+      <a href="#demo">Jonli demo</a>
+      <a href="#tahlil">AI tahlil</a>
+      <a href="#xavfsizlik">Xavfsizlik</a>
+      <a href="#moliya">Narx</a>
+    </nav>
+    <a class="btn primary sm" href="app/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg>Ilovani ochish</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy" data-reveal>
+      <span class="chip"><i class="dot"></i>«Jamoat xavfsizligi – 2026» xakatoni · MVP</span>
+      <h1>Ota-onangiz<br><span class="grad">yolg'iz emas.</span></h1>
+      <p class="lead">HAMROH AI — keksa odamning qo'lidagi chiroyli soat va uning ortidagi yordam zanjiri. Braslet ahvolni kuzatadi, xavf sezilsa sun'iy intellekt o'zi so'raydi va javobga qarab farzand, qo'shni, hamshira, 103 yoki profilaktika inspektorini chaqiradi.</p>
+      <div class="cta">
+        <a class="btn primary" href="#demo"><svg class="ic"><use href="#i-play"/></svg>Jonli demoni ko'rish</a>
+        <a class="btn ghost" href="#kolleksiya"><svg class="ic"><use href="#i-cube"/></svg>Kolleksiya 3D</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4</b><span>rol bitta tizimda</span></div>
+        <div><b>8</b><span>model: erkak va ayol</span></div>
+        <div><b>30 s</b><span>AI ovozli tekshiruv</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-reveal>
+      <div class="hv-ring" aria-hidden="true"></div>
+      <img class="hv-watch" src="img/kol/titan.jpg" alt="HAMROH Titan soati, studiya surati">
+      <div class="hv-phone"><img src="img/app/home.jpg" alt="HAMROH AI ilovasining bosh ekrani"></div>
+      <div class="float f1"><i class="lv ok"></i><div><b>Puls 72 · SpO2 97%</b><small>Hammasi joyida</small></div></div>
+      <div class="float f2"><i class="lv warn"></i><div><b>Yiqilish aniqlandi</b><small>AI: «Yaxshimisiz?» · 30 s</small></div></div>
+      <div class="float f3"><i class="lv info"></i><div><b>Dilshod aka yo'lda</b><small>Ishonchli qo'shni · kaliti bor</small></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="spec-strip" data-reveal>
+      <div><b>IP68 · 5 ATM</b><span>suv, chang, tahorat</span></div>
+      <div><b>7–21 kun</b><span>quvvat, modelga qarab</span></div>
+      <div><b>−20…+50 °C</b><span>ish harorati</span></div>
+      <div><b>14–46 g</b><span>yengil, sezilmas</span></div>
+      <div><b>LTE · GPS · BLE</b><span>uyda va tashqarida</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Yordam zanjiri ishtirokchilari">
+  <div class="mq-track">
+    <span>Farzand</span><span>Ishonchli qo'shni</span><span>Patronaj hamshira</span><span>Tez yordam 103</span><span>Profilaktika inspektori</span><span>Mahalla raisi</span><span>«Inson» ijtimoiy xizmatlar markazi</span><span>Oilaviy poliklinika</span>
+    <span aria-hidden="true">Farzand</span><span aria-hidden="true">Ishonchli qo'shni</span><span aria-hidden="true">Patronaj hamshira</span><span aria-hidden="true">Tez yordam 103</span><span aria-hidden="true">Profilaktika inspektori</span><span aria-hidden="true">Mahalla raisi</span><span aria-hidden="true">«Inson» ijtimoiy xizmatlar markazi</span><span aria-hidden="true">Oilaviy poliklinika</span>
+  </div>
+</div>
+
+<!-- MUAMMO -->
+<section id="muammo">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>01</em> Muammo</span>
+      <h2>Yolg'iz odamning ahvolini <span class="grad">hech kim ko'rmaydi</span></h2>
+    </div>
+    <div class="grid g3">
+      <div class="card stat" data-reveal>
+        <b class="num">18 928</b>
+        <p>parvarishga muhtoj yolg'iz keksa va nogironligi bor shaxs davlat reyestrida turgan (2023-yil 1-oktabr).</p>
+        <a href="https://kun.uz/news/2024/09/03/ozbekistonda-yolgiz-keksalar-soni-malum-qilindi" target="_blank" rel="noopener">Ijtimoiy himoya milliy agentligi, kun.uz</a>
+      </div>
+      <div class="card stat" data-reveal>
+        <b class="num">168 973</b>
+        <p>kishi 85 yoshdan oshgan (2026-yilgi aholini ro'yxatga olishning dastlabki natijasi).</p>
+        <a href="https://anhor.uz/uzl/news/ozbekistonda-85-yoshdan-oshganlar-soni-qancha/" target="_blank" rel="noopener">anhor.uz</a>
+      </div>
+      <div class="card stat" data-reveal>
+        <b class="num">2021</b>
+        <p>yilgi qarorda yolg'iz keksalar og'ir vaziyatga tushganda tezkor xabar berishning innovatsion loyihasi nazarda tutilgan.</p>
+        <a href="https://www.spot.uz/oz/2021/08/13/social-protection/" target="_blank" rel="noopener">spot.uz</a>
+      </div>
+    </div>
+    <div class="grid g2 personas">
+      <div class="card persona" data-reveal>
+        <img src="img/people/bobo.jpg" alt="Yolg'iz yashaydigan keksa odam">
+        <div><span class="kicker">Boquvchisi yo'q keksa</span><h3>Yiqilsa, buni kunlar o'tib bilishadi</h3><p>Uyida yolg'iz yashaydi. Yiqilsa yoki vafot etsa, buni ko'pincha qo'shnilar murojaatidan keyin huquq-tartibot organlari biladi.</p></div>
+      </div>
+      <div class="card persona" data-reveal>
+        <img src="img/people/farzand.jpg" alt="Ishdagi farzand telefonga qaramoqda">
+        <div><span class="kicker">Ishdagi yoki chet eldagi farzand</span><h3>Har kuni xavotir, faqat telefon orqali</h3><p>Otasi yoki onasi alohida yashaydi. Dorisini ichdimi, bosimi qanday, bugun uydan chiqdimi, buni faqat qo'ng'iroq qilib bila oladi.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YECHIM -->
+<section id="yechim">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>02</em> Yechim</span>
+      <h2>Soat kuzatadi, AI so'raydi, <span class="grad">zanjir yetib keladi</span></h2>
+      <p class="lead">Bitta hodisa to'rt qadamda hal bo'ladi. Har bir qadam jurnalga yoziladi, har kim faqat o'z vazifasini ko'radi.</p>
+    </div>
+    <ol class="steps">
+      <li data-reveal><span class="st-ic"><svg class="ic"><use href="#i-pulse"/></svg></span><em>01</em><h3>Braslet kuzatadi</h3><p>Puls, kislorod, harorat, harakat va yiqilish. Tiriklik signali: puls yoki harakat yo'qolsa, tekshiruv daqiqalarda boshlanadi.</p></li>
+      <li data-reveal><span class="st-ic"><svg class="ic"><use href="#i-bot"/></svg></span><em>02</em><h3>AI o'zi so'raydi</h3><p>Braslet o'zbekcha «Yaxshimisiz?» deb so'raydi, javobni tushunadi va soxta signalni saralaydi. Mikrofon faqat shu paytda yoqiladi.</p></li>
+      <li data-reveal><span class="st-ic"><svg class="ic"><use href="#i-chain"/></svg></span><em>03</em><h3>Zanjir ishga tushadi</h3><p>Javob yo'q yoki yomon bo'lsa, bir vaqtda farzand, kaliti bor qo'shni va 103 chaqiriladi; eshik ochilmasa, inspektor.</p></li>
+      <li data-reveal><span class="st-ic"><svg class="ic"><use href="#i-report"/></svg></span><em>04</em><h3>Hisobot va tahlil</h3><p>Kim qachon yetib keldi, nima qilindi. Ko'rsatkichlar yomonlashuvi oldindan ko'rinadi, hamshiraga tashrif vazifasi tushadi.</p></li>
+    </ol>
+    <div class="roles">
+      <figure data-reveal><img src="img/people/farzand.jpg" alt=""><figcaption><b>Farzand</b><span>Ota-onasining holati, eslatmalar, zanjirni sozlash</span></figcaption></figure>
+      <figure data-reveal><img src="img/people/buvi.jpg" alt=""><figcaption><b>Braslet egasi</b><span>Katta soat, «Men yaxshiman», ovozli yordamchi, SOS</span></figcaption></figure>
+      <figure data-reveal><img src="img/people/hamshira.jpg" alt=""><figcaption><b>Patronaj hamshira</b><span>AI ustuvorlik ro'yxati, bemor kartasi, tashriflar</span></figcaption></figure>
+      <figure data-reveal><img src="img/people/inspektor.jpg" alt=""><figcaption><b>Profilaktika inspektori</b><span>Faol chaqiruv, xarita va yo'l, dalolatnoma</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- KOLLEKSIYA 3D -->
+<section id="kolleksiya">
+  <div class="wrap">
+    <div class="head split" data-reveal>
+      <div>
+        <span class="kicker"><em>03</em> Kolleksiya · 3D studiya</span>
+        <h2>Tibbiy qurilma emas, <span class="grad">chiroyli soat</span></h2>
+      </div>
+      <p class="lead">Keksa odam braslet taqishdan uyalmasligi kerak. 8 model: erkaklar uchun 4, ayollar uchun 4. Aylantiring, qismlarga ajrating, rangni bosing. Har tomonda yangi ma'lumot chiqadi.</p>
+    </div>
+    <div class="kol-tabs" data-reveal>
+      <div class="tabgroup"><span class="kicker">Erkak</span><div class="tabgroup" id="tabsM"></div></div>
+      <div class="tabgroup"><span class="kicker">Ayol</span><div class="tabgroup" id="tabsF"></div></div>
+    </div>
+    <div class="kol-grid">
+      <div id="stage">
+        <canvas id="gl" aria-label="Soatning 3D modeli: sichqoncha yoki barmoq bilan aylantiring, g'ildirak bilan yaqinlashtiring"></canvas>
+        <div id="labels"></div>
+        <span class="hint">Aylantiring: har tomonda yangi ma'lumot</span>
+        <div id="scard" class="scard in"><div class="sc-top"><span class="kicker" id="scN">01 / 04</span><div class="sc-prog"><i title="Funksiyalar"></i><i title="Himoya"></i><i title="Materiallar"></i><i title="Kimlar uchun"></i></div></div><h4 id="scTitle">Funksiyalar</h4><img id="scPh" alt="" hidden><ul id="scList"></ul></div>
+        <div class="toolbar">
+          <div class="tg">
+            <button class="tb on" id="btnRot" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg><span class="t">Aylantirish</span></button>
+            <button class="tb" id="btnExp" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 8h14M5 16h14M8 12h8"/></svg> Qismlarga ajratish</button>
+            <button class="tb" id="btnGlow" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span class="t">Ekranni yoqish</span></button>
+          </div>
+          <div class="tg">
+            <button class="tb" data-view="uch" type="button">3/4</button>
+            <button class="tb" data-view="old" type="button">Ustdan</button>
+            <button class="tb" data-view="yon" type="button">Yondan</button>
+            <button class="tb" data-view="orqa" type="button">Orqa</button>
+          </div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="titlebar">
+          <div><span class="kicker" id="mGender"></span><h3 id="mName"></h3><span class="tag" id="mTag"></span></div>
+          <div class="mprice"><small>Taxminiy narx</small><b id="mPrice"></b><small>1 yil monitoring bilan</small></div>
+        </div>
+        <div><span class="kicker">Rang · bosing, soat rangi o'zgaradi</span><div class="colors" style="margin-top:10px"><div class="colors" id="swatches"></div><span id="swName"></span></div></div>
+        <div class="quick" id="quick"></div>
+        <div class="ptabs" role="tablist">
+          <button class="on" type="button" data-p="fn">Funksiyalar</button><button type="button" data-p="protect">Himoya</button><button type="button" data-p="mat">Materiallar</button><button type="button" data-p="who">Kimlar uchun</button>
+        </div>
+        <div class="pane on" id="pane-fn"><ul id="p-fn"></ul></div>
+        <div class="pane" id="pane-protect"><ul id="p-protect"></ul></div>
+        <div class="pane" id="pane-mat"><ul id="p-mat"></ul><h4>Teri uchun</h4><p id="p-skin"></p></div>
+        <div class="pane" id="pane-who"><p id="p-who"></p></div>
+        <div class="photos"><img id="ph1" alt=""><img id="ph2" alt=""></div>
+      </aside>
+    </div>
+    <details class="cmpbox" data-reveal>
+      <summary>8 modelni solishtirish</summary>
+      <div class="tbl-wrap"><table class="cmp-t"><thead><tr><th>Model</th><th>Narx</th><th>Batareya</th><th>Og'irlik</th><th>Aloqa</th><th>Kimlar uchun</th></tr></thead><tbody id="cmp"></tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<!-- ILOVA -->
+<section id="ilova">
+  <div class="wrap">
+    <div class="head split" data-reveal>
+      <div>
+        <span class="kicker"><em>04</em> Ilova</span>
+        <h2>To'rt rol, <span class="grad">bitta ilova</span></h2>
+      </div>
+      <p class="lead">Farzand, braslet egasi, patronaj hamshira va profilaktika inspektori — har biri o'z ish joyini ko'radi. Ilova braslet bilan bog'langan: modelni tanlaysiz, soatni 3D da ochib ko'rasiz, eslatma va xabar to'g'ridan-to'g'ri soat ekraniga chiqadi.</p>
+    </div>
+  </div>
+  <div class="shelf" data-reveal>
+    <figure><div class="ph"><img src="img/app/pick.jpg" alt="Braslet modelini tanlash" loading="lazy"></div><figcaption><b>Braslet tanlash</b><span>8 model · 3D</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/home.jpg" alt="Farzand: bosh ekran" loading="lazy"></div><figcaption><b>Bosh ekran</b><span>Farzand</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/explode.jpg" alt="Braslet qismlarga ajratilgan" loading="lazy"></div><figcaption><b>Qismlarga ajratish</b><span>Braslet 3D</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/msg.jpg" alt="Brasletga yuborilgan xabar soat ekranida" loading="lazy"></div><figcaption><b>Xabar soat ekranida</b><span>Integratsiya</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/health.jpg" alt="Sog'liq va AI xavf tahlili" loading="lazy"></div><figcaption><b>Sog'liq va AI tahlil</b><span>Farzand</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/incident.jpg" alt="Hodisa ekrani" loading="lazy"></div><figcaption><b>Hodisa: yordam kerak</b><span>Farzand</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/elder.jpg" alt="Braslet egasi rejimi" loading="lazy"></div><figcaption><b>Katta soat va SOS</b><span>Braslet egasi</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/nurse.jpg" alt="Patronaj hamshira paneli" loading="lazy"></div><figcaption><b>AI ustuvorlik ro'yxati</b><span>Patronaj hamshira</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/insp.jpg" alt="Profilaktika inspektori paneli" loading="lazy"></div><figcaption><b>Faol chaqiruv</b><span>Inspektor</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/chain.jpg" alt="Yordam zanjiri sozlamasi" loading="lazy"></div><figcaption><b>Yordam zanjiri</b><span>Farzand</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/map.jpg" alt="Joylashuv va xavfsiz hudud" loading="lazy"></div><figcaption><b>Joylashuv</b><span>Farzand</span></figcaption></figure>
+    <figure><div class="ph"><img src="img/app/rem.jpg" alt="Eslatmalar" loading="lazy"></div><figcaption><b>Eslatmalar</b><span>Farzand</span></figcaption></figure>
+  </div>
+  <div class="wrap shelf-cta" data-reveal>
+    <a class="btn primary" href="app/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg>Ilova prototipini ochish</a>
+    <a class="btn ghost" href="HAMROH-AI.apk" download><svg class="ic"><use href="#i-phone"/></svg>Android uchun yuklab olish (APK)</a>
+    <span class="muted">Telefonda to'liq ekran, kompyuterda telefon ramkasida ochiladi.</span>
+  </div>
+</section>
+
+<!-- JONLI DEMO -->
+<section id="demo">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>05</em> Jonli demo</span>
+      <h2>Bitta hodisa, <span class="grad">kerakli odamga kerakli xabar</span></h2>
+      <p class="lead">Ssenariyni tanlang. Avtomatik rejimda hammasi o'zi o'tadi. Rejimni o'chirsangiz, keksa odam o'rnida braslet savoliga o'zingiz javob berasiz. <span class="sample">Namuna ma'lumot</span></p>
+    </div>
+    <div class="scn-bar" id="scnBar" data-reveal>
+      <button class="btn" type="button" data-scn="fallOk">Yiqildi, o'zi turdi</button>
+      <button class="btn" type="button" data-scn="fallNone">Yiqildi, javob yo'q</button>
+      <button class="btn" type="button" data-scn="liveness">Tiriklik signali</button>
+      <button class="btn" type="button" data-scn="pressure">Bosim 3 kun yuqori</button>
+      <button class="btn" type="button" data-scn="meds">Dori ichilmadi</button>
+      <span class="sep"></span>
+      <label class="switch"><input type="checkbox" id="autoMode" checked> Avtomatik namoyish</label>
+      <label class="switch"><input type="checkbox" id="voiceMode"> Ovoz</label>
+      <button class="btn" type="button" id="resetBtn">Tozalash</button>
+    </div>
+    <div class="demo">
+      <div class="card">
+        <h3>Braslet <span class="pill lv-green" id="lvlPill">Yashil</span></h3>
+        <div class="watch" id="watch">
+          <div>
+            <span class="w-date" id="wDate"></span>
+            <time id="wTime">10:10</time>
+            <div class="w-pulse num"><span id="wPulse">72</span> zarba/daq</div>
+            <div class="w-state" id="wState">Karim ota · taqilgan</div>
+          </div>
+          <button class="sos" id="sosBtn" type="button" aria-label="SOS tugmasi">SOS</button>
+        </div>
+        <div class="bubble" id="bubble" aria-live="polite"><small>Hamroh AI</small><span id="bubbleText">Hammasi joyida. Keyingi eslatma: 14:00, yurak dorisi.</span></div>
+        <div class="reply" id="reply">
+          <div class="count"><i id="countBar"></i></div>
+          <span class="count-t" id="countText"></span>
+          <div class="chips" id="replyChips"></div>
+          <div class="row">
+            <input id="replyInput" type="text" placeholder="Keksa odam javobini yozing" aria-label="Keksa odam javobi" autocomplete="off">
+            <button class="btn" id="replySend" type="button">Aytish</button>
+          </div>
+        </div>
+      </div>
+      <div class="phone" aria-label="Farzand ilovasi">
+        <div class="phone-in">
+          <div class="phone-top"><b>Otam</b><span class="pill lv-green" id="phonePill">Hammasi joyida</span></div>
+          <div class="tiles">
+            <div class="tile"><span>Puls</span><b class="num" id="tPulse">72</b></div>
+            <div class="tile"><span>Kislorod</span><b class="num" id="tSpo2">97%</b></div>
+            <div class="tile"><span>Bosim (tonometr)</span><b class="num" id="tBp">132/84</b></div>
+            <div class="tile"><span>Xavf indeksi</span><b class="num" id="tRisk">18</b></div>
+            <div class="tile"><span>Bugungi qadamlar</span><b class="num" id="tSteps">2 140</b></div>
+            <div class="tile"><span>Braslet quvvati</span><b class="num" id="tBatt">86%</b></div>
+          </div>
+          <div class="feed" id="phoneFeed"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Javob markazi <span class="muted num" id="simClock">T+00:00</span></h3>
+        <div class="resp" id="respList"></div>
+        <div class="report" id="report"></div>
+      </div>
+    </div>
+    <div class="card logcard">
+      <h3>Hodisa jurnali</h3>
+      <ol class="log" id="logList"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- PREDIKTIV TAHLIL -->
+<section id="tahlil">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>06</em> Prediktiv tahlil</span>
+      <h2>Yomonlashuvni <span class="grad">hodisadan oldin</span> ko'rish</h2>
+      <p class="lead">Tizim har bir odamning o'z me'yorini 14 kunda o'rganadi, so'nggi 5 kunni shu me'yor bilan solishtiradi va 7 kunlik yo'nalishni chizadi. Xavf indeksi oshsa, hamshiraga tashrif vazifasi tushadi. <span class="sample">Sintetik ma'lumot</span></p>
+    </div>
+    <div class="pred">
+      <div class="card">
+        <div class="seg" id="profSeg" role="group" aria-label="Holat">
+          <button class="btn on" type="button" data-prof="stable">Barqaror</button>
+          <button class="btn" type="button" data-prof="cardiac">Yurak zo'riqishi</button>
+          <button class="btn" type="button" data-prof="pressure">Bosim o'sishi</button>
+          <button class="btn" type="button" data-prof="frailty">Zaiflashuv</button>
+        </div>
+        <div class="gauge"><b class="num" id="riskNum">0</b><span id="riskLabel">xavf indeksi, 0–100</span></div>
+        <div class="meter"><i id="riskMark" style="left:0%"></i></div>
+        <ul class="factors" id="factors"></ul>
+        <p class="note">Indeks tashxis qo'ymaydi. U hamshira va shifokorga kimga birinchi borishni ko'rsatadi. Ishchi model pilot ma'lumotlarida sozlanadi.</p>
+      </div>
+      <div>
+        <div class="charts">
+          <div class="card chart"><h3>Tinch holatdagi puls <span>zarba/daq</span></h3><canvas id="chPulse"></canvas></div>
+          <div class="card chart"><h3>Sistolik bosim <span>mm sim. ust.</span></h3><canvas id="chSys"></canvas></div>
+          <div class="card chart"><h3>Kunlik qadamlar <span>qadam</span></h3><canvas id="chSteps"></canvas></div>
+          <div class="card chart"><h3>Tungi uyg'onishlar <span>marta</span></h3><canvas id="chWake"></canvas></div>
+        </div>
+        <div class="legend">
+          <span><i style="--k:var(--muted)"></i>30 kunlik o'lchov</span>
+          <span><i style="--k:var(--gold)"></i>So'nggi 5 kun</span>
+          <span><i style="--k:#3a4656;height:10px"></i>Shaxsiy me'yor oralig'i</span>
+          <span><i style="--k:var(--warn)"></i>7 kunlik prognoz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YORDAMCHI -->
+<section id="yordamchi">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>07</em> Aqlli yordamchi</span>
+      <h2>Dori, namoz va rejalarni <span class="grad">o'zbekcha eslatadi</span></h2>
+      <p class="lead">Eslatmani farzand ilovadan, hamshira o'z panelidan, keksa odamning o'zi esa tugmani bosib ovoz bilan kiritadi. Yordamchi oddiy gapdan vaqt, kun va turni ajratib oladi.</p>
+    </div>
+    <div class="asst">
+      <div class="card">
+        <div class="field">
+          <label for="asstWho">Kim kiritmoqda</label>
+          <select id="asstWho">
+            <option value="Farzand">Farzand (ilova)</option>
+            <option value="Hamshira">Hamshira (panel)</option>
+            <option value="O'zi">Keksa odamning o'zi (ovoz)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="asstText">Eslatmani oddiy gap bilan yozing</label>
+          <input id="asstText" type="text" value="Ertaga soat 10:30 da poliklinikaga borish" autocomplete="off">
+        </div>
+        <button class="btn primary" id="asstAdd" type="button">Eslatma qo'shish</button>
+        <div class="examples" id="asstExamples"></div>
+        <div class="parsed" id="asstParsed" aria-live="polite"></div>
+        <p class="note">Demoda ovoz o'rniga matn kiritiladi. Braslet mikrofoni faqat tugma bosilganda yoki hodisa paytida yoqiladi.</p>
+      </div>
+      <div class="card">
+        <h3 class="ch">Karim otaning kuni <span class="sample">Namuna</span></h3>
+        <ul class="sched" id="schedList"></ul>
+        <p class="note">Namoz vaqtlari namuna sifatida berilgan. Ishchi versiyada joylashuv bo'yicha hisoblanadi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XAVFSIZLIK -->
+<section id="xavfsizlik">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>08</em> Arxitektura va axborot xavfsizligi</span>
+      <h2>Har kim faqat <span class="grad">o'ziga kerakli</span> ma'lumotni ko'radi</h2>
+    </div>
+    <div class="flow" data-reveal>
+      <div><b>Braslet</b>Puls, kislorod, harorat, harakat, yiqilish. Ma'lumot qurilmada shifrlanadi.</div>
+      <div><b>Aloqa</b>Uyda Bluetooth va uy stansiyasi, tashqarida LTE. Kanal TLS bilan himoyalangan.</div>
+      <div><b>Server</b>O'zbekistondagi ma'lumot markazi. Baza shifrlangan, har bir kirish jurnalga yoziladi.</div>
+      <div><b>Hodisa dvigateli</b>Qoidalar va AI: signalni tekshiradi, darajasini belgilaydi, zanjirni boshqaradi.</div>
+      <div><b>Xabar kanallari</b>Ilova, Telegram, SMS va ovozli qo'ng'iroq. Har bir rol o'z panelini ko'radi.</div>
+    </div>
+    <div class="grid g2">
+      <div class="card" data-reveal>
+        <h3 class="ch">Kim nimani ko'radi</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Ma'lumot</th><th>Farzand</th><th>Hamshira</th><th>Ijtimoiy xodim</th><th>Qo'shni</th><th>Inspektor</th></tr></thead>
+            <tbody>
+              <tr><td>Umumiy holat (yashil, sariq, qizil)</td><td class="y">Ha</td><td class="y">Ha</td><td class="y">Ha</td><td class="c">Qizilda</td><td class="c">Chaqiruvda</td></tr>
+              <tr><td>Puls, kislorod, bosim</td><td class="y">Ha</td><td class="y">Ha</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="n">Yo'q</td></tr>
+              <tr><td>Dori jadvali</td><td class="y">Ha</td><td class="y">Ha</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="n">Yo'q</td></tr>
+              <tr><td>Joylashuv</td><td class="c">Xavfda</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="c">Qidiruvda</td></tr>
+              <tr><td>Manzil va aloqa</td><td class="y">Ha</td><td class="y">Ha</td><td class="y">Ha</td><td class="y">Ha</td><td class="c">Chaqiruvda</td></tr>
+              <tr><td>Hodisa paytidagi ovoz</td><td class="c">Qizilda</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="n">Yo'q</td><td class="n">Yo'q</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" data-reveal>
+        <h3 class="ch">Tamoyillar</h3>
+        <ul class="principles">
+          <li><svg class="ic"><use href="#i-shield"/></svg><div><b>Rozilik</b>Braslet faqat keksa odamning yozma roziligi bilan ulanadi. U istalgan payt kuzatuvni to'xtata oladi.</div></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><div><b>Mikrofon doim o'chiq</b>Faqat SOS, yiqilish yoki foydalanuvchi tugmani bosganda yoqiladi.</div></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><div><b>Kam ma'lumot</b>AI modeliga ism va manzilsiz, faqat ko'rsatkichlar yuboriladi.</div></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><div><b>Rollar bo'yicha ruxsat</b>Har bir xodim faqat o'ziga biriktirilgan odamlarni ko'radi, har bir ko'rish jurnalga tushadi.</div></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><div><b>Tashxis emas, xabar</b>Tizim kasallik aniqlamaydi. U odamni kerakli mutaxassisga yetkazadi.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NARX VA MOLIYA -->
+<section id="moliya">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>09</em> Narx va moliya</span>
+      <h2>Bir martalik to'lov, <span class="grad">xizmat narx ichida</span></h2>
+      <p class="lead">Xaridor ko'pincha farzand. Bo'lib to'lash mumkin. Davlat va homiylar uchun arzon «Standart». Barcha raqamlar boshlang'ich taxmin; maydonlarni o'zgartirsangiz, natija darhol qayta hisoblanadi.</p>
+    </div>
+    <div class="grid g3 tiers">
+      <div class="card tier" data-reveal><span class="kicker">Davlat va homiy xaridi</span><h3>Standart</h3><div class="price num">≈ 3 <small>mln so'm</small></div><ul><li>Braslet va zaryad dok</li><li>1 yil monitoring xizmati</li><li>Yordam zanjiri va hisobotlar</li></ul></div>
+      <div class="card tier best" data-reveal><span class="badge">Tavsiya</span><span class="kicker">Oila uchun</span><h3>Oila</h3><div class="price num">≈ 5,5 <small>mln so'm</small></div><ul><li>Braslet, tonometr, uy stansiyasi</li><li>2 yil monitoring xizmati</li><li>Farzand ilovasi, 3 kishigacha</li></ul></div>
+      <div class="card tier" data-reveal><span class="kicker">Nufuzli sovg'a</span><h3>Premium</h3><div class="price num">≈ 9 <small>mln so'm</small></div><ul><li>Titan, oltin PVD yoki tosh siferblat</li><li>Ikkinchi tasma, sovg'a qutisi</li><li>3 yil monitoring xizmati</li></ul></div>
+    </div>
+    <div class="fin">
+      <div class="card">
+        <div class="field"><label for="fUnits">Yiliga sotilgan komplektlar: <output id="fUnitsOut" for="fUnits"></output></label><input id="fUnits" type="range" min="100" max="5000" step="50" value="1000"></div>
+        <div class="field"><label for="fStd">Standart ulushi, %: <output id="fStdOut" for="fStd"></output></label><input id="fStd" type="range" min="0" max="100" step="5" value="50"></div>
+        <div class="field"><label for="fPrem">Premium ulushi, %: <output id="fPremOut" for="fPrem"></output></label><input id="fPrem" type="range" min="0" max="50" step="5" value="10"></div>
+        <div class="field"><label for="fFixed">Yillik doimiy xarajat, mln so'm (jamoa, server, marketing)</label><input id="fFixed" type="number" min="0" step="50" value="1100"></div>
+        <div class="field"><label for="fCogs">Braslet tannarxi, ming so'm</label><input id="fCogs" type="number" min="0" step="10" value="750"></div>
+        <div class="field"><label for="fSvc">Bir odamga xizmat tannarxi, ming so'm/oy (SIM, server, AI)</label><input id="fSvc" type="number" min="0" step="1" value="20"></div>
+      </div>
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><span>Yillik tushum</span><b class="num" id="kRev"></b></div>
+          <div class="kpi"><span>Yalpi foyda</span><b class="num" id="kGross"></b></div>
+          <div class="kpi"><span>Sof natija</span><b class="num" id="kNet"></b></div>
+          <div class="kpi"><span>Zararsizlik nuqtasi</span><b class="num" id="kBe"></b></div>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="barCogs" style="background:#4a5878"></i><i id="barFixed" style="background:var(--gold-dim)"></i><i id="barNet" style="background:var(--ok)"></i></div>
+        <div class="legend"><span><i style="--k:#4a5878"></i>Tannarx</span><span><i style="--k:var(--gold-dim)"></i>Doimiy xarajat</span><span><i style="--k:var(--ok)"></i>Sof natija</span></div>
+        <div class="tbl-wrap" style="margin-top:14px"><table id="finTable"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YO'L XARITASI -->
+<section id="yol">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker"><em>10</em> Yo'l xaritasi</span>
+      <h2>Avval xizmat, <span class="grad">keyin o'z qurilmamiz</span></h2>
+    </div>
+    <div class="road">
+      <div class="card" data-reveal><small>0–3 oy</small><h3>Pilot</h3><ul><li>Tayyor 4G soat va HAMROH platformasi</li><li>Bitta mahallada 20–50 kishi</li><li>«Inson» markazi va poliklinika bilan kelishuv</li></ul></div>
+      <div class="card" data-reveal><small>3–9 oy</small><h3>O'z dizaynimiz</h3><ul><li>Zavodning sinalgan elektronikasi, bizning korpus va dastur</li><li>O'zbekcha ovozli AI qo'ng'iroq</li><li>Prediktiv modelni pilot ma'lumotida sozlash</li></ul></div>
+      <div class="card" data-reveal><small>12 oydan keyin</small><h3>O'z qurilmamiz</h3><ul><li>To'liq o'z platamiz va sertifikatlash</li><li>Viloyatlarga kengayish</li><li>Klinika va sug'urta kompaniyalari bilan hamkorlik</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card" data-reveal>
+      <img src="img/kol/feruza_w.jpg" alt="" aria-hidden="true">
+      <div>
+        <span class="kicker">HAMROH AI</span>
+        <h2>Har bir keksa odamning yonida <span class="grad">hamrohi bo'lsin</span></h2>
+        <p class="lead">Mahalla, poliklinika va «Inson» markazi bilan bitta tuman pilotiga tayyormiz.</p>
+        <div class="cta">
+          <a class="btn primary" href="#demo"><svg class="ic"><use href="#i-play"/></svg>Jonli demo</a>
+          <a class="btn ghost" href="app/" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg>Ilova prototipi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand sm"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="url(#lg)" stroke-width="2.4"/><path d="M8 21h6l3-7 5 14 3-7h7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HAMROH <b>AI</b></span></span>
+    <p>«Jamoat xavfsizligi – 2026» xakatoni uchun MVP. Demodagi ismlar, ko'rsatkichlar va hodisalar namuna. Tizim tibbiy tashxis qo'ymaydi. Narx va texnik ko'rsatkichlar loyiha maqsadi. Suratlar va soat dizaynlari AI yordamida yaratilgan vizualizatsiya.</p>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/predict.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/finance.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/studio/studio.js"></script>
+</body>
+</html>
