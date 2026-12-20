@@ -11,7 +11,7 @@ Braslet ahvolni kuzatadi, sun’iy intellekt o‘zbekcha so‘raydi va kerakli o
 |---|---|
 | Sayt (jonli demo) | https://umarkhujaev.github.io/hamroh-ai/ |
 | Ilova prototipi (brauzerda) | https://umarkhujaev.github.io/hamroh-ai/app/ |
-| Android ilova (APK v1.1, 4,5 MB) | https://umarkhujaev.github.io/hamroh-ai/HAMROH-AI.apk |
+| Android ilova (APK v1.2, 4,5 MB) | https://umarkhujaev.github.io/hamroh-ai/HAMROH-AI.apk |
 | 3D studiya (8 soat modeli) | https://umarkhujaev.github.io/hamroh-ai/studio/ |
 | Loyiha kodi | https://github.com/Umarkhujaev/hamroh-ai |
 | Zaxira nusxa | https://markazcrm.uz/hamrohai/ |
