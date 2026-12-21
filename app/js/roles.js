@@ -29,7 +29,7 @@
     e.preventDefault(); sosStart = Date.now(); var f = $("elSosFill"); f.style.transition = "width 3s linear"; f.style.width = "100%";
     sosT = setTimeout(function () {
       f.style.transition = "none"; f.style.width = "0";
-      H.toast("SOS yuborildi: Aziz, Dilshod aka va 103 ga xabar ketdi. Joylashuv ulashildi."); if (H.voice) H.voice.say("sos_sent");
+      H.toast("SOS yuborildi: Aziz, Dilshod aka va 103 ga xabar ketdi. Joylashuv ulashildi."); document.dispatchEvent(new CustomEvent("hamroh:sos")); if (H.voice) H.voice.say("sos_sent");
       if (navigator.vibrate) try { navigator.vibrate([200, 80, 200]); } catch (x) { /* ixtiyoriy */ }
     }, 3000);
   }
